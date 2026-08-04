@@ -1,0 +1,39 @@
+---
+output: github_document
+---
+
+# BSCSM
+
+The `BSCSM` package fits Bayesian spatially clustered survival models.
+
+## Installation
+
+You can install the development version from GitHub:
+
+```{r, include = FALSE}
+install.packages("remotes")
+remotes::install_github("junpeea/BSCSM")
+```
+
+
+## Example
+
+This is a basic example which shows you how to solve a common problem:
+
+```{r example}
+library(BSCSM)
+
+fit <- fit_bscsm(
+  formula = survival::Surv(time, status) ~ age75 + sex,
+  data = example_data,
+  area = "county_id",
+  adjacency = W,
+  varying = "age75",
+  n_iter = 5000,
+  burn = 2500,
+  thin = 5
+)
+
+summary(fit)
+```
+

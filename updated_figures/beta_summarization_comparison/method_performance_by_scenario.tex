@@ -1,0 +1,52 @@
+\begin{table}[ht!]
+\centering
+\small
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{llccc}
+\toprule
+\textbf{Scenario} &
+\textbf{Method} &
+\textbf{Bias} &
+\textbf{RMSE} &
+\textbf{Mean CI Width} \\
+\midrule
+1 &
+All sampled $K$ &
+$-0.0022$ &
+$0.0662$ &
+$0.2818$ \\
+ &
+Modal occupied $K$ &
+$-0.0023$ &
+$0.0661$ &
+$0.2560$ \\
+\addlinespace
+2 &
+All sampled $K$ &
+$0.0170$ &
+$0.0907$ &
+$0.3994$ \\
+ &
+Modal occupied $K$ &
+$0.0172$ &
+$0.0972$ &
+$0.3628$ \\
+\addlinespace
+3 &
+All sampled $K$ &
+$-0.0093$ &
+$0.1469$ &
+$0.4651$ \\
+ &
+Modal occupied $K$ &
+$-0.0094$ &
+$0.1429$ &
+$0.4313$ \\
+\bottomrule
+\end{tabular}
+\caption{
+Performance comparison of the two posterior summarization strategies for estimating the location-specific regression coefficients across the three simulation scenarios. Results are based on 30 simulation replications, yielding a total of 480 location--replication pairs for each method within each scenario. Reported metrics include the empirical bias, root mean squared error (RMSE), and the mean width of the 95\% credible intervals. The ``All sampled $K$'' approach uses all posterior draws and therefore averages over the full sampled distribution of the number of clusters, whereas the ``Modal occupied $K$'' approach retains only draws for which the number of occupied clusters equals its posterior mode within that replication.
+}
+\label{tab:method_performance_by_scenario}
+\end{table}
