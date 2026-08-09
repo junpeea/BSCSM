@@ -1,9 +1,11 @@
-#' Print a fitted BSCSM model
+#' Print a BSCSM Fit
 #'
-#' @param x A fitted `"BSCSM"` object.
-#' @param ... Additional arguments, currently unused.
+#' @param x An object of class `"bscsm_fit"`.
+#' @param ... Additional arguments. Currently unused.
 #'
-#' @return The input object, invisibly.
+#' @return `x`, invisibly.
+#'
+#' @method print bscsm_fit
 #' @export
 print.BSCSM <- function(x, ...) {
 

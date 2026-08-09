@@ -2,18 +2,18 @@
 % Please edit documentation in R/print.R
 \name{print.BSCSM}
 \alias{print.BSCSM}
-\title{Print a fitted BSCSM model}
+\title{Print a BSCSM Fit}
 \usage{
-\method{print}{BSCSM}(x, ...)
+\method{print}{bscsm_fit}(x, ...)
 }
 \arguments{
-\item{x}{A fitted \code{"BSCSM"} object.}
+\item{x}{An object of class \code{"bscsm_fit"}.}
 
-\item{...}{Additional arguments, currently unused.}
+\item{...}{Additional arguments. Currently unused.}
 }
 \value{
-The input object, invisibly.
+\code{x}, invisibly.
 }
 \description{
-Print a fitted BSCSM model
+Print a BSCSM Fit
 }

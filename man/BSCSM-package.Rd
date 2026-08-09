@@ -14,6 +14,7 @@ residual spatial dependence modeled through areal frailties.
 Useful links:
 \itemize{
   \item \url{https://github.com/junpeea/BSCSM}
+  \item \url{https://junpeea.github.io/BSCSM/}
   \item Report bugs at \url{https://github.com/junpeea/BSCSM/issues}
 }
 

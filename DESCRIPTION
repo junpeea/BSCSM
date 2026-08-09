@@ -21,8 +21,9 @@ RoxygenNote: 7.3.3
 Depends:
     R (>= 4.2.0)
 Imports:
+    igraph,
+    methods,
     Matrix,
-    survival,
     stats,
     utils
 Suggests:
@@ -34,5 +35,6 @@ Suggests:
     ggplot2
 Config/testthat/edition: 3
 VignetteBuilder: knitr
-URL: https://github.com/junpeea/BSCSM
+URL: https://github.com/junpeea/BSCSM, https://junpeea.github.io/BSCSM/
 BugReports: https://github.com/junpeea/BSCSM/issues
+LazyData: true

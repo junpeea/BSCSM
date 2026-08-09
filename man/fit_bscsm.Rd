@@ -5,58 +5,69 @@
 \title{Fit a Bayesian Spatially Clustered Survival Model}
 \usage{
 fit_bscsm(
-  formula,
   data,
-  area,
-  adjacency,
-  varying,
-  n_chains = 3L,
-  n_iter = 15000L,
-  burn = 5000L,
+  n_iter = 5000L,
+  burn = 2500L,
   thin = 5L,
-  parallel_tempering = TRUE,
-  temperatures = c(1, 1.5, 2, 3, 4, 5, 7, 10, 15, 20),
+  n_chains = 3L,
+  parallel_chains = min(as.integer(n_chains), max(1L, parallel::detectCores() - 1L)),
+  K_init = 3L,
+  centers_init = NULL,
+  K_max = 5L,
+  temperatures = bscsm_temperatures(),
   swap_every = 15L,
-  seed = 123,
-  control = list()
+  seed = 2026L,
+  hyper = NULL,
+  verbose = TRUE
 )
 }
 \arguments{
-\item{formula}{A survival model formula created with \code{\link[survival:Surv]{survival::Surv()}}.}
+\item{data}{A \code{bscsm_data} object, typically returned by
+\code{prepare_bscsm_data()} or \code{simulate_bscsm()}.}
 
-\item{data}{A data frame containing the survival outcome, predictors,
-and area identifier.}
+\item{n_iter}{Total iterations per chain.}
 
-\item{area}{A single character string identifying the area variable.}
-
-\item{adjacency}{A square spatial adjacency matrix.}
-
-\item{varying}{A single character string identifying the covariate whose
-coefficient may vary across spatial clusters.}
-
-\item{n_chains}{Number of independent MCMC chains.}
-
-\item{n_iter}{Total number of MCMC iterations per chain.}
-
-\item{burn}{Number of initial iterations discarded as burn-in.}
+\item{burn}{Number of burn-in iterations.}
 
 \item{thin}{Thinning interval.}
 
-\item{parallel_tempering}{Logical; whether to use parallel tempering.}
+\item{n_chains}{Number of independent MCMC chains.}
 
-\item{temperatures}{Numeric vector of temperatures.}
+\item{parallel_chains}{Number of independent chains run concurrently.}
 
-\item{swap_every}{Frequency of swap attempts between neighboring
-temperature chains.}
+\item{K_init}{Initial number of spatial clusters.}
 
-\item{seed}{Random-number seed.}
+\item{centers_init}{Optional vector of initial center locations.}
 
-\item{control}{Optional list of advanced sampler settings.}
+\item{K_max}{Maximum allowable number of clusters.}
+
+\item{temperatures}{Parallel-tempering temperature ladder.}
+
+\item{swap_every}{Attempt neighboring swaps every \code{swap_every} iterations.}
+
+\item{seed}{Base RNG seed.}
+
+\item{hyper}{Optional prior specification returned by
+\code{bscsm_priors()}.}
+
+\item{verbose}{Print progress.}
 }
 \value{
-An object of class \code{"BSCSM"}.
+An object of class \code{bscsm_fit}.
 }
 \description{
-Fits a Weibull proportional hazards model with spatially clustered
-coefficients and intrinsic conditional autoregressive frailties.
+Fits a Weibull proportional-hazards model with a spatially clustered
+coefficient for \code{x} and an ICAR spatial frailty:
+}
+\details{
+\deqn{
+h_{ij}(t) =
+\lambda \gamma t^{\gamma-1}
+\exp\{x_{ij}\beta_{k(i)} + Z_{ij}^T\alpha + v_i\}.
+}
+
+Posterior exploration uses reversible-jump MCMC. Parallel tempering is
+enabled by default with the manuscript temperature ladder
+\code{c(1, 1.5, 2, 3, 4, 5, 7, 10, 15, 20)} and adjacent swap attempts every
+15 iterations. Posterior inference is based only on the T = 1 target chain.
 }
