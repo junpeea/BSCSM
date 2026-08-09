@@ -1366,20 +1366,6 @@ The included `bscsm_example` dataset is generated entirely by `simulate_bscsm()`
 
 ---
 
-# Citation
-
-If you use `BSCSM` in published work, please cite the associated methodological paper.
-
-A formal citation entry will be added after publication.
-
-Until then, users may cite the package as:
-
-```text
-Jun Y, Lim CY.
-BSCSM: Bayesian Spatially Clustered Survival Models.
-R package.
-```
-
 ---
 
 # Authors
