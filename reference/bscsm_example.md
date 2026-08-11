@@ -94,9 +94,7 @@ data("bscsm_example")
 str(bscsm_example, max.level = 1)
 #> List of 5
 #>  $ data      :'data.frame':  500 obs. of  6 variables:
-#>  $ adjacency :
-#> Loading required namespace: Matrix
-#> Formal class 'dgCMatrix' [package "Matrix"] with 6 slots
+#>  $ adjacency :Formal class 'dgCMatrix' [package "Matrix"] with 6 slots
 #>  $ truth     :List of 15
 #>  $ bscsm_data:List of 16
 #>   ..- attr(*, "class")= chr [1:2] "bscsm_data" "list"
